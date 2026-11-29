@@ -1,62 +1,78 @@
 <template>
-	<a class="iri-link" v-if="active" @click="clicked" @mouseover="hoverIri" @mouseout="leaveIri">
-		<span class="iri font-monospace" v-tooltip.bottom="iri">{{ shortForm }}</span>
-	</a>
-	<span class="iri font-monospace" v-if="!active" v-tooltip.bottom="iri">{{ shortForm }}</span>
+    <a class="iri-link" v-if="active" @click="clicked" @mouseover="hoverIri" @mouseout="leaveIri">
+        <span class="iri font-monospace" v-tooltip.bottom="iri">{{ shortForm }}</span>
+    </a>
+    <span class="iri font-monospace" v-if="!active" v-tooltip.bottom="iri">{{ shortForm }}</span>
 </template>
 
-<script>
-import IriDecoder from '../common/iridecoder.js';
+<script lang="ts">
+import { defineComponent, inject, type PropType } from 'vue';
+import type { FLApiClient } from '@/common/apiclient.js';
 
-export default {
-	name: 'Iri',
-	props: {
-		iri: null,
-		active: null
-	},
-	emits: ['show-iri', 'hover-iri', 'leave-iri'],
-	data () {
-		return {
-			shortForm: null
-		}
-	},
-	created () {
-		this.update();
-	},
-	watch: {
-		iri: 'update'
-	},
-	methods: {
-		update() {
-			let dec = new IriDecoder();
-			this.shortForm = dec.encodeIri(this.iri);
-		},
-
-		clicked() {
-			this.$emit('show-iri', this.iri);
-		},
-
-		hoverIri() {
-			this.$emit('hover-iri', this.iri);
-		},
-
-		leaveIri() {
-			this.$emit('leave-iri', this.iri);
-		}
-	}
+interface ComponentData {
+    shortForm: string | null;
 }
+
+export default defineComponent({
+    name: 'Iri',
+    props: {
+        iri: {
+            type: String as PropType<string>,
+            required: true
+        },
+        active: {
+            type: Boolean,
+            default: false
+        }
+    },
+    emits: ['show-iri', 'hover-iri', 'leave-iri'],
+    setup() {
+        return {
+            apiClient: inject('apiClient') as FLApiClient
+        }
+    },
+    data (): ComponentData {
+        return {
+            shortForm: null
+        }
+    },
+    created () {
+        this.update();
+    },
+    watch: {
+        iri: 'update'
+    },
+    methods: {
+        async update(): Promise<void> {
+            const dec = await this.apiClient.getIriDecoder();
+            this.shortForm = dec.encodeIri(this.iri);
+        },
+
+        clicked(): void {
+            this.$emit('show-iri', this.iri);
+        },
+
+        hoverIri(): void {
+            this.$emit('hover-iri', this.iri);
+        },
+
+        leaveIri(): void {
+            this.$emit('leave-iri', this.iri);
+        }
+    }
+})
 </script>
 
 <style>
 .iri-link {
-	color: var(--blue-500);
-	text-decoration: none;
-	cursor: pointer;
+    color: var(--p-blue-500);
+    text-decoration: none;
+    cursor: pointer;
 }
 .iri {
-	border-bottom: 1px dotted;
+    border-bottom: 1px dotted;
 }
 .iri-link:hover .iri {
-	border-bottom: 1px solid;
+    border-bottom: 1px solid;
 }
 </style>

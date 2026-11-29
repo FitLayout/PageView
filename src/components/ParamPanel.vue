@@ -1,44 +1,56 @@
 <template>
-	<div class="param-panel p-fluid">
-		<ParamInput v-for="param in descr" :descr="param" :key="param.name" v-model="curValues[param.name]"></ParamInput>
-	</div>
+    <div class="param-panel formgroup-inline">
+        <ParamInput v-for="param in descr" :descr="param" :key="param.name" v-model="curValues[param.name]"></ParamInput>
+    </div>
 </template>
 
-<script>
+<script lang="ts">
+import { defineComponent, type PropType } from 'vue';
 import ParamInput from './ParamInput.vue';
+import type { ParamDescr } from '@/common/types';
 
-export default {
-	name: 'ParamPanel',
-	components: {
-		ParamInput
-	},
-	props: {
-		descr: null,
-		values: null
-	},
-	data () {
-		return {
-			curValues: []
-		}
-	},
-	computed: {
-	},
-	created () {
-		this.curValues = this.values;
-	},
-	watch: {
-		'descr': 'update'
-	},
-	methods: {
-		update() {
-			this.curValues = this.values;
-		}
-	}
+interface ComponentData {
+    curValues: Record<string, string | number | boolean>;
 }
+
+export default defineComponent({
+    name: 'ParamPanel',
+    components: {
+        ParamInput
+    },
+    props: {
+        descr: {
+            type: Object as PropType<Record<string, ParamDescr>>,
+            required: true
+        },
+        values: {
+            type: Object as PropType<Record<string, string | number | boolean>>,
+            required: true
+        }
+    },
+    data (): ComponentData {
+        return {
+            curValues: {}
+        }
+    },
+    computed: {
+    },
+    created () {
+        this.curValues = this.values;
+    },
+    watch: {
+        'descr': 'update'
+    },
+    methods: {
+        update(): void {
+            this.curValues = this.values;
+        }
+    }
+})
 </script>
 
 <style>
 /*.param-panel {
-	margin: 0;
+    margin: 0;
 }*/
 </style>

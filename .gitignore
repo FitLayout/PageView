@@ -23,9 +23,12 @@ coverage
 .settings/
 !.vscode/extensions.json
 .idea
+.claude
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+.project
+.settings/*
 *~
