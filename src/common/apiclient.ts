@@ -131,7 +131,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async getTypeByIRI(iri: string): Promise<string> {
-        const url = this.repositoryEndpoint() + '/type/' + encodeURIComponent(iri);
+        const url = this.repositoryEndpoint() + '/type?iri=' + encodeURIComponent(iri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
@@ -142,7 +142,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async getSubjectDescription(subjectIri: string): Promise<SelectQueryResult> {
-        const url = this.repositoryEndpoint() + '/subject/' + encodeURIComponent(subjectIri);
+        const url = this.repositoryEndpoint() + '/subject?iri=' + encodeURIComponent(subjectIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
@@ -153,7 +153,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async getSubjectDescriptionObj(subjectIri: string): Promise<Record<string, RdfValueSpec[]>> {
-        const url = this.repositoryEndpoint() + '/describe/' + encodeURIComponent(subjectIri);
+        const url = this.repositoryEndpoint() + '/describe?iri=' + encodeURIComponent(subjectIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
@@ -164,7 +164,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async getSubjectReferences(subjectIri: string): Promise<SelectQueryResult> {
-        const url = this.repositoryEndpoint() + '/object/' + encodeURIComponent(subjectIri);
+        const url = this.repositoryEndpoint() + '/object?iri=' + encodeURIComponent(subjectIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
@@ -179,7 +179,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async getSubjectValue(subjectIri: string, propertyIri: string): Promise<RdfValueSpec> {
-        const url = this.repositoryEndpoint() + '/subject/' + encodeURIComponent(subjectIri) + '/' + encodeURIComponent(propertyIri);
+        const url = this.repositoryEndpoint() + '/value?subject=' + encodeURIComponent(subjectIri) + '&property=' + encodeURIComponent(propertyIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
@@ -330,7 +330,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async fetchArtifact(artifactIri: string): Promise<RdfObject | undefined> {
-        const url = this.artifactEndpoint() + '/item/' + encodeURIComponent(artifactIri);
+        const url = this.artifactEndpoint() + '/item?iri=' + encodeURIComponent(artifactIri);
         let pageModel = new BoxModel();
         let response = await fetch(url, {
             method: 'GET',
@@ -353,7 +353,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async fetchArtifactInfo(artifactIri: string): Promise<RdfObject | undefined> {
-        const url = this.artifactEndpoint() + '/info/' + encodeURIComponent(artifactIri);
+        const url = this.artifactEndpoint() + '/info?iri=' + encodeURIComponent(artifactIri);
         let pageModel = new BoxModel();
         let response = await fetch(url, {
             method: 'GET',
@@ -376,7 +376,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async exportArtifact(artifactIri: string, mime: string, thenFunction: (blob: Blob) => void): Promise<void> {
-        const url = this.artifactEndpoint() + '/item/' + encodeURIComponent(artifactIri);
+        const url = this.artifactEndpoint() + '/item?iri=' + encodeURIComponent(artifactIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers({
@@ -466,7 +466,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async deleteArtifact(artifactIri: string): Promise<boolean> {
-        const url = this.artifactEndpoint() + '/item/' + encodeURIComponent(artifactIri);
+        const url = this.artifactEndpoint() + '/item?iri=' + encodeURIComponent(artifactIri);
         let response = await fetch(url, {
             method: 'DELETE',
             headers: this.headers()
@@ -481,7 +481,7 @@ export class FLApiClient implements ApiClient {
     }
 
     async refreshArtifact(artifactIri: string): Promise<boolean> {
-        const url = this.artifactEndpoint() + '/refresh/' + encodeURIComponent(artifactIri);
+        const url = this.artifactEndpoint() + '/refresh?iri=' + encodeURIComponent(artifactIri);
         let response = await fetch(url, {
             method: 'GET',
             headers: this.headers()
