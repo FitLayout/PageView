@@ -1,0 +1,7 @@
+{
+	"auth": {
+		"url": "/idp",
+		"realm": "fitlayout",
+		"clientId": "fitlayout-web"
+	}
+}

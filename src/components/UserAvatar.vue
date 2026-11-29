@@ -8,6 +8,7 @@
 <script>
 import Button from 'primevue/button';
 import Menu from 'primevue/menu';
+import {isAuthEnabled, login, accountUrl} from '../common/auth.js';
 
 export default {
 	name: 'UserAvatar',
@@ -38,24 +39,30 @@ export default {
 						label: 'Anonymous user',
 						class: 'user-id'
 					});
-					this.items.push({
-						separator: true
-					});
-					this.items.push({
-						label: 'Sign in',
-						icon: 'pi pi-fw pi-sign-in',
-						to: '/',
-						command: () => {
-							window.localStorage.setItem('redirect', '/browser/');
-							location.assign('/auth/#/login');
-						}
-					});
+					if (isAuthEnabled()) {
+						this.items.push({
+							separator: true
+						});
+						this.items.push({
+							label: 'Sign in',
+							icon: 'pi pi-fw pi-sign-in',
+							command: () => {
+								login(true);
+							}
+						});
+					}
 				} else {
 					this.items.push({
 						label: this.userInfo.userId,
-						class: 'user-id',
-						url: '/auth/#/profile'
+						class: 'user-id'
 					});
+					if (accountUrl()) {
+						this.items.push({
+							label: 'My account',
+							icon: 'pi pi-fw pi-user-edit',
+							url: accountUrl()
+						});
+					}
 					if (this.isAdmin()) {
 						this.items.push({
 							label: 'Administration',
@@ -69,10 +76,8 @@ export default {
 					this.items.push({
 						label: 'Sign out',
 						icon: 'pi pi-fw pi-sign-out',
-						to: '/',
 						command: () => {
-							this.$root.apiClient.logout();
-							location.reload();
+							this.$root.apiClient.logout(); // redirects to the identity provider and back
 						}
 					});
 				}

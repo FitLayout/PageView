@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "events": "^3.3.0",
+    "keycloak-js": "^26.2.5",
     "n3": "^1.16.4",
     "primeflex": "^3.3.1",
     "primeicons": "^6.0.1",

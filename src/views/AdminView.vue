@@ -31,6 +31,7 @@
 </template>
 
 <script>
+import {adminConsoleUrl} from '../common/auth.js';
 import Menubar from 'primevue/menubar';
 import Button from 'primevue/button';
 
@@ -51,7 +52,6 @@ export default {
 
 			menuItems: [
 				{label: 'Repositories', icon: 'pi pi-fw pi-file-o', to: '/admin/repos'},
-				{label: 'Authorization', icon: 'pi pi-fw pi-users', url: '/auth/'}
 			]
 		}
 	},
@@ -67,6 +67,10 @@ export default {
 	},
 	created () {
 		this.apiClient = this.$root.apiClient;
+		const consoleUrl = adminConsoleUrl();
+		if (consoleUrl) {
+			this.menuItems.push({label: 'Users', icon: 'pi pi-fw pi-users', url: consoleUrl, target: '_blank'});
+		}
 		this.fetchUserInfo();
 	},
 	methods: {

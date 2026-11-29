@@ -183,9 +183,9 @@
       async queryAllNamespaces(){
         const data = await fetch(this.apiClient.repositoryEndpoint() + '/namespaces', {
             method: 'GET',
-            headers: {
+            headers: this.apiClient.headers({
               'Accept':'application/json',
-            },
+            }),
           })
           .then(res =>  {
             if(!res.ok){
@@ -247,9 +247,9 @@
 
           queryResponse = await fetch(queryUrl, {
             method: 'POST',
-            headers: {
+            headers: this.apiClient.headers({
               'Content-Type':'application/sparql-query'
-            },
+            }),
             body: queryText,
 
           })

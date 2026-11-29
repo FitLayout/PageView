@@ -1,4 +1,5 @@
 import {Model as BoxModel} from '../common/boxMappers.js';
+import {getToken, isAuthenticated, logout} from '../common/auth.js';
 
 const develMode = (window.location.port === '3000'); //development server detection
 const localMode = (window.location.hostname === 'localhost'); //local mode (http allowed)
@@ -708,17 +709,17 @@ export class ApiClient {
 	//================================================================================
 
 	hasToken() {
-		return (localStorage.getItem('jwt') !== null);
+		return isAuthenticated();
 	}
 
 	logout() {
-		localStorage.removeItem('jwt');
+		logout();
 	}
 
 	checkAuth(response) {
 		if (response.status == 401 || response.status == 403) {
 			if (this.onNotAuthorized) {
-				this.onNotAuthorized();
+				this.onNotAuthorized(response.status);
 			}
 			return false;
 		} else {
@@ -728,7 +729,7 @@ export class ApiClient {
 
 	headers(headers) {
 		const src = headers ? headers : {};
-		const token = localStorage.getItem('jwt');
+		const token = getToken();
 		if (token) {
 			return {
 				...src,

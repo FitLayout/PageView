@@ -7,6 +7,7 @@
 <script>
 import {ApiClient} from './common/apiclient.js';
 import {RdfUtil} from './common/rdfutil.js';
+import {isAuthenticated, login, refreshToken} from './common/auth.js';
 
 export default {
     name: 'app',
@@ -25,13 +26,18 @@ export default {
 		window.rdfutil = this.rdfUtil; //TODO debuging
 	},
 	methods: {
-		authFailed() {
-			window.localStorage.setItem('redirect', '/browser/');
-			if (this.apiClient.hasToken()) {
-				this.apiClient.logout();
-				window.localStorage.setItem('loginMsg', 'Your session has expired; please re-login.');
+		async authFailed(status) {
+			if (status === 403 && isAuthenticated()) {
+				// logged in but not allowed; logging in again would not help
+				console.warn('Access denied for the current user');
+				return;
 			}
-			window.location.assign('/auth/#/login');
+			if (isAuthenticated() && await refreshToken()) {
+				// the token was just refreshed, the next request will use the new one
+				return;
+			}
+			// not logged in or the session has expired
+			login();
 		}
 	}
 }
