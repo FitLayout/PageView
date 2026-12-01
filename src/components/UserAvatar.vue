@@ -83,7 +83,9 @@ export default defineComponent({
                         this.items.push({
                             label: 'Administration',
                             icon: 'pi pi-fw pi-file-o',
-                            to: '/admin'
+                            command: () => {
+                                this.$router.push('/admin');
+                            }
                         });
                     }
                     this.items.push({
