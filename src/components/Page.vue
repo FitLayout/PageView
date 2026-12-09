@@ -34,7 +34,7 @@ export default defineComponent({
         },
         rectangles: {
             type: Array as PropType<RdfObject[]>,
-            default: []
+            default: () => []
         },
         selectedRect: {
             type: Object as PropType<RdfObject | null>,
@@ -80,7 +80,9 @@ export default defineComponent({
             return cls;
         }
     },
-    created () {
+    mounted () {
+        // $refs are only available after the component is mounted
+        this.updateZoom();
         this.render();
     },
     watch: {
